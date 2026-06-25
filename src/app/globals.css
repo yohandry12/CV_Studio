@@ -181,6 +181,42 @@
 }
 
 /* =========================================================
+   MASCOTTE-GUIDE — flottement (logée) et coucou (salut)
+   ========================================================= */
+@keyframes mascot-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(-2deg);
+  }
+}
+.mascot-float {
+  animation: mascot-float 3.2s ease-in-out infinite;
+}
+
+@keyframes mascot-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-11deg);
+  }
+  45% {
+    transform: rotate(9deg);
+  }
+  70% {
+    transform: rotate(-7deg);
+  }
+}
+.mascot-wave {
+  animation: mascot-wave 0.9s ease-in-out infinite;
+  transform-origin: 50% 80%;
+}
+
+/* =========================================================
    PROTECTION DU CV POUR L'EXPORT PDF
    On s'assure qu'aucun effet moderne (ombre/contour) 
    généré par Tailwind v4 ne vienne perturber html2canvas.

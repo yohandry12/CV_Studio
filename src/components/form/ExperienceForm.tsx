@@ -9,7 +9,7 @@ import { Textarea } from "../ui/textarea";
 import { Button } from "../ui/button";
 import { Plus, Trash2, Sparkles, Loader2 } from "lucide-react";
 import {
-  callAi,
+  callAiRefined,
   improveBulletsPrompt,
   AI_PROVIDERS,
   type AiProvider,
@@ -19,7 +19,7 @@ export default function ExperienceForm() {
   const { cvData, addArrayItem, updateArrayItem, removeArrayItem } =
     useCvStore();
 
-  const [aiProvider, setAiProvider] = useState<AiProvider>("claude");
+  const [aiProvider, setAiProvider] = useState<AiProvider>("ollama");
   // id de l'expérience en cours de réécriture (null = aucune)
   const [aiBusy, setAiBusy] = useState<string | null>(null);
   const [aiError, setAiError] = useState<string | null>(null);
@@ -33,7 +33,7 @@ export default function ExperienceForm() {
     setAiBusy(id);
     try {
       const { system, prompt } = improveBulletsPrompt(poste, description);
-      const text = await callAi({ provider: aiProvider, system, prompt });
+      const text = await callAiRefined({ provider: aiProvider, system, prompt });
       updateArrayItem("experiences", id, "description", text.trim());
     } catch (e) {
       setAiError(e instanceof Error ? e.message : "Erreur IA.");

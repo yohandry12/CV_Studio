@@ -18,7 +18,7 @@ import { extractPdfText } from "../../lib/pdfText";
 import { extractDocxText, isDocx } from "../../lib/docxText";
 import { analyzeAts, type AtsReport, type Severity } from "../../lib/ats";
 import {
-  callAi,
+  callAiRefined,
   keywordSuggestionsPrompt,
   AI_PROVIDERS,
   type AiProvider,
@@ -102,7 +102,7 @@ export default function AtsPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [report, setReport] = useState<AtsReport | null>(null);
-  const [aiProvider, setAiProvider] = useState<AiProvider>("claude");
+  const [aiProvider, setAiProvider] = useState<AiProvider>("ollama");
   const [aiLoading, setAiLoading] = useState(false);
   const [aiText, setAiText] = useState<string | null>(null);
   const [aiError, setAiError] = useState<string | null>(null);
@@ -117,7 +117,7 @@ export default function AtsPage() {
         ? report.missingKeywords
         : report.matchedKeywords;
       const { system, prompt } = keywordSuggestionsPrompt(cvData, missing);
-      setAiText(await callAi({ provider: aiProvider, system, prompt }));
+      setAiText(await callAiRefined({ provider: aiProvider, system, prompt }));
     } catch (e) {
       setAiError(e instanceof Error ? e.message : "Erreur IA.");
     } finally {

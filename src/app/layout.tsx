@@ -11,6 +11,7 @@ import {
   Space_Grotesk,
 } from "next/font/google";
 import "./globals.css";
+import MascotGuide from "../components/mascot/MascotGuide";
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-display",
@@ -87,7 +88,10 @@ export default function RootLayout({
       lang="fr"
       className={`${bricolage.variable} ${nunito.variable} ${geistMono.variable} ${cvFontVars} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <MascotGuide />
+      </body>
     </html>
   );
 }

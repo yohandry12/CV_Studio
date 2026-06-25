@@ -83,14 +83,19 @@ export async function POST(req: NextRequest) {
 
   const cfg = PROVIDERS[provider];
   const key = process.env[cfg.envKey];
-  if (!key)
+  if (!key && !cfg.keyless)
     return Response.json(
       { error: `Clé API absente : définis ${cfg.envKey} dans .env.local.` },
       { status: 400 },
     );
 
   try {
-    const text = await cfg.call(key, model || cfg.defaultModel, system, prompt);
+    const text = await cfg.call(
+      key || "",
+      model || cfg.defaultModel,
+      system,
+      prompt,
+    );
     return Response.json({ text });
   } catch (e) {
     return Response.json(

@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { useCvStore } from "../../store/useCvStore";
 import {
-  callAi,
+  callAiRefined,
   coverLetterPrompt,
   AI_PROVIDERS,
   type AiProvider,
@@ -33,7 +33,7 @@ export default function LettrePage() {
   const [entreprise, setEntreprise] = useState("");
   const [ville, setVille] = useState("");
   const [ton, setTon] = useState(TONS[0]);
-  const [provider, setProvider] = useState<AiProvider>("claude");
+  const [provider, setProvider] = useState<AiProvider>("ollama");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [letter, setLetter] = useState("");
@@ -51,7 +51,7 @@ export default function LettrePage() {
         entreprise,
         ton,
       });
-      setLetter(await callAi({ provider, system, prompt }));
+      setLetter(await callAiRefined({ provider, system, prompt }));
     } catch (e) {
       setError(e instanceof Error ? e.message : "Erreur IA.");
     } finally {
