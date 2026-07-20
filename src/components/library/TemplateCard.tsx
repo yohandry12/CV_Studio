@@ -15,6 +15,9 @@ import {
   PatissierTemplate,
   DemandeurTemplate,
 } from "../templates/AtsTemplates";
+import SepiaTemplate from "../templates/SepiaTemplate";
+import EditorialTemplate from "../templates/EditorialTemplate";
+import SodaTemplate from "../templates/SodaTemplate";
 
 const TEMPLATE_W = 794; // largeur réelle d'un CV (px)
 
@@ -39,6 +42,12 @@ function TemplatePreview({ id }: { id: TemplateId }) {
       return <PatissierTemplate cvData={sample} />;
     case "demandeur":
       return <DemandeurTemplate cvData={sample} />;
+    case "sepia":
+      return <SepiaTemplate cvData={sample} />;
+    case "editorial":
+      return <EditorialTemplate cvData={sample} />;
+    case "soda":
+      return <SodaTemplate cvData={sample} />;
   }
 }
 

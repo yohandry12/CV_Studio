@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CV Studio
 
-## Getting Started
+Générateur de CV en ligne, au format A4, avec export PDF et Word. On choisit un
+modèle, on remplit ses informations une seule fois, et elles se placent
+automatiquement dans la mise en page choisie.
 
-First, run the development server:
+L'application est entièrement en français et pensée pour le marché francophone.
+
+## Fonctionnalités
+
+- **Librairie de 9 modèles** — du sobre et intemporel au sombre et graphique.
+  Chaque modèle a ses couleurs, sa typographie et sa mise en page par défaut.
+- **Éditeur unique** — vos informations sont saisies une fois puis réutilisées
+  sur tous les modèles ; changez de design sans re-saisir quoi que ce soit.
+- **Personnalisation** — couleurs, polices, tailles, espacements, largeur de
+  colonne, style des compétences (barres / puces), photo optionnelle.
+- **Export PDF & Word (DOCX)** — rendu fidèle au format A4, prêt à envoyer.
+- **Lettre de motivation assistée par IA** — générée à partir des données du CV.
+- **Vérificateur ATS** — importez un PDF ou un DOCX, l'app en extrait le texte,
+  le note et suggère des mots-clés pour passer les filtres de recrutement
+  automatisés.
+- **Assistant IA intégré** — un chatbot (mascotte animée) qui aide à rédiger et
+  améliorer le CV.
+- **Choix du fournisseur IA** — Ollama (local, sans clé API), Claude (Anthropic),
+  Gemini (Google), DeepSeek ou NVIDIA NIM.
+
+## Stack technique
+
+- [Next.js 16](https://nextjs.org) (App Router) + React 19 + TypeScript
+- [Tailwind CSS 4](https://tailwindcss.com) + [shadcn/ui](https://ui.shadcn.com) + Radix UI
+- [Zustand](https://zustand-demo.pmnd.rs) pour l'état
+- Export : `jspdf`, `html2pdf.js`, `html2canvas`, `docx`
+- Import & lecture : `pdfjs-dist`, `mammoth` (DOCX)
+- Animations : `anime.js`
+
+## Démarrage
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Ouvrez [http://localhost:3001](http://localhost:3001).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Configuration de l'IA
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Les fonctions IA (lettre de motivation, ATS, assistant) fonctionnent avec
+plusieurs fournisseurs. Ollama tourne en local sans clé API ; les autres
+(Claude, Gemini, DeepSeek, NVIDIA) nécessitent une clé, à renseigner dans les
+variables d'environnement. Le fournisseur se choisit directement dans
+l'interface.
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Commande        | Rôle                          |
+| --------------- | ----------------------------- |
+| `npm run dev`   | Serveur de développement      |
+| `npm run build` | Build de production           |
+| `npm run start` | Lancer le build de production |
+| `npm run lint`  | Linter ESLint                 |

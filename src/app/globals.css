@@ -217,6 +217,132 @@
 }
 
 /* =========================================================
+   MASCOTTE-BOT — robot animé pur CSS (aucune image/JS).
+   Rendu dans une pastille ronde ; le visage se met à
+   l'échelle via container queries (cqmin) → net de 40px
+   à 200px sans média-query. Réutilise les tokens du site.
+   ========================================================= */
+.mascot-bot {
+  container-type: size;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 36%, #1b2440, #0a0e1c 78%);
+  isolation: isolate;
+}
+
+.mascot-bot__head {
+  position: relative;
+  width: 76cqmin;
+  aspect-ratio: 1.3;
+  border-radius: 26cqmin;
+  background: linear-gradient(158deg, #ffffff, #b7c0d0);
+  box-shadow:
+    0 0 14cqmin 2cqmin rgba(120, 240, 255, 0.35),
+    inset 0 -5cqmin 9cqmin rgba(0, 0, 0, 0.22);
+  animation: mascot-bot-head 4.2s ease-in-out infinite;
+}
+/* oreilles latérales */
+.mascot-bot__head::before,
+.mascot-bot__head::after {
+  content: "";
+  position: absolute;
+  top: 32%;
+  width: 12cqmin;
+  height: 40%;
+  border-radius: 8cqmin;
+  background: linear-gradient(#ffffff, #c0c8d6);
+}
+.mascot-bot__head::before {
+  left: -9cqmin;
+}
+.mascot-bot__head::after {
+  right: -9cqmin;
+}
+
+/* écran du visage (sombre) */
+.mascot-bot__face {
+  position: absolute;
+  inset: 12cqmin 11cqmin;
+  border-radius: 20cqmin;
+  background: radial-gradient(circle at 50% 62%, #14202b, #05080c);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  place-items: center;
+  gap: 4cqmin;
+  padding: 8cqmin 10cqmin 7cqmin;
+}
+
+/* yeux — deux barres magenta avec scanlines.
+   --ex/--ey : décalage du regard piloté par le curseur (JS, voir MascotArt).
+   translate en % → indépendant de l'échelle (cqmin). */
+.mascot-bot__eyes {
+  width: 100%;
+  height: 20cqmin;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 2cqmin;
+  transform: translate(var(--ex, 0%), var(--ey, 0%));
+  transition: transform 120ms ease-out;
+  will-change: transform;
+}
+.mascot-bot__eyes::before,
+.mascot-bot__eyes::after {
+  content: "";
+  width: 17cqmin;
+  height: 100%;
+  border-radius: 6cqmin;
+  background:
+    repeating-linear-gradient(
+      transparent 0 2cqmin,
+      rgba(0, 0, 0, 0.4) 2cqmin 3.4cqmin
+    ),
+    linear-gradient(#ff8de0, #d94bff);
+  box-shadow: 0 0 9cqmin rgba(224, 91, 255, 0.85);
+  transform-origin: center;
+  animation: mascot-bot-blink 2.4s ease infinite;
+}
+
+/* bouche — barre cyan */
+.mascot-bot__mouth {
+  width: 34cqmin;
+  height: 9cqmin;
+  border-radius: 6cqmin;
+  background: linear-gradient(#9ffff0, #35e6c8);
+  box-shadow: 0 0 9cqmin rgba(79, 240, 216, 0.85);
+  animation: mascot-bot-mouth 1.2s ease-in-out infinite;
+}
+
+@keyframes mascot-bot-blink {
+  0%,
+  88%,
+  100% {
+    transform: scaleY(1);
+  }
+  92%,
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes mascot-bot-mouth {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.72);
+  }
+}
+@keyframes mascot-bot-head {
+  0%,
+  100% {
+    transform: rotate(-5deg) translateX(-1.5cqmin);
+  }
+  50% {
+    transform: rotate(5deg) translateX(1.5cqmin);
+  }
+}
+
+/* =========================================================
    PROTECTION DU CV POUR L'EXPORT PDF
    On s'assure qu'aucun effet moderne (ombre/contour) 
    généré par Tailwind v4 ne vienne perturber html2canvas.

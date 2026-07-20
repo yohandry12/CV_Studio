@@ -141,6 +141,18 @@ const TEMPLATE_RISK: Record<
     level: "low",
     note: "mono-colonne standard : lecture machine optimale",
   },
+  sepia: {
+    level: "high",
+    note: "trois colonnes sur fond sombre : lecture machine fragile",
+  },
+  editorial: {
+    level: "medium",
+    note: "panneau latéral : risque de lecture désordonnée",
+  },
+  soda: {
+    level: "high",
+    note: "deux colonnes + blobs graphiques : mal lu par les ATS",
+  },
 };
 
 function clamp(n: number) {

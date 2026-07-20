@@ -99,7 +99,10 @@ export interface CvData {
     | "noir"
     | "dev"
     | "patissier"
-    | "demandeur";
+    | "demandeur"
+    | "sepia"
+    | "editorial"
+    | "soda";
   couleur: string;
   liensSociaux: SocialLink[];
   experiences: Experience[];

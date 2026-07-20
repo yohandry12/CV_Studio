@@ -18,6 +18,9 @@ import {
   PatissierTemplate,
   DemandeurTemplate,
 } from "../../components/templates/AtsTemplates";
+import SepiaTemplate from "../../components/templates/SepiaTemplate";
+import EditorialTemplate from "../../components/templates/EditorialTemplate";
+import SodaTemplate from "../../components/templates/SodaTemplate";
 import { TEMPLATE_META } from "../../lib/templates";
 
 export default function EditorPage() {
@@ -106,6 +109,15 @@ export default function EditorPage() {
                     )}
                     {cvData.template === "demandeur" && (
                       <DemandeurTemplate cvData={cvData} />
+                    )}
+                    {cvData.template === "sepia" && (
+                      <SepiaTemplate cvData={cvData} />
+                    )}
+                    {cvData.template === "editorial" && (
+                      <EditorialTemplate cvData={cvData} />
+                    )}
+                    {cvData.template === "soda" && (
+                      <SodaTemplate cvData={cvData} />
                     )}
                   </div>
                 </div>

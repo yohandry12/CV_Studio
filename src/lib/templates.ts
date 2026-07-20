@@ -11,7 +11,10 @@ export type TemplateId =
   | "noir"
   | "dev"
   | "patissier"
-  | "demandeur";
+  | "demandeur"
+  | "sepia"
+  | "editorial"
+  | "soda";
 
 // ─── DESIGNS PAR DÉFAUT (injectés au choix d'un template) ───
 export const TEMPLATE_DESIGNS: Record<TemplateId, Design> = {
@@ -169,6 +172,57 @@ export const TEMPLATE_DESIGNS: Record<TemplateId, Design> = {
     spacing: { sectionGap: 18, itemGap: 14 },
     layout: { leftColWidth: 100, skillsStyle: "barres", showPhoto: false },
   },
+  sepia: {
+    colors: {
+      primary: "#e3c396",
+      secondary: "#4a4238",
+      background: "#4a4238",
+      text: "#efe9df",
+    },
+    typography: {
+      headingFont: "font-sans",
+      bodyFont: "font-sans",
+      h1Size: 28,
+      h2Size: 13,
+      pSize: 9,
+    },
+    spacing: { sectionGap: 22, itemGap: 14 },
+    layout: { leftColWidth: 27, skillsStyle: "etoiles", showPhoto: true },
+  },
+  editorial: {
+    colors: {
+      primary: "#1d1d1c",
+      secondary: "#e9dfd2",
+      background: "#fdfcf9",
+      text: "#2a2a28",
+    },
+    typography: {
+      headingFont: "font-serif",
+      bodyFont: "font-sans",
+      h1Size: 46,
+      h2Size: 17,
+      pSize: 9.5,
+    },
+    spacing: { sectionGap: 24, itemGap: 16 },
+    layout: { leftColWidth: 34, skillsStyle: "points", showPhoto: true },
+  },
+  soda: {
+    colors: {
+      primary: "#e8663c",
+      secondary: "#35b8b2",
+      background: "#ffffff",
+      text: "#4a4a4a",
+    },
+    typography: {
+      headingFont: "font-sans",
+      bodyFont: "font-sans",
+      h1Size: 34,
+      h2Size: 13,
+      pSize: 9,
+    },
+    spacing: { sectionGap: 22, itemGap: 16 },
+    layout: { leftColWidth: 42, skillsStyle: "points", showPhoto: true },
+  },
 };
 
 // ─── MÉTADONNÉES VITRINE (librairie) ───
@@ -273,6 +327,36 @@ export const TEMPLATE_META: TemplateMeta[] = [
       "Mono-colonne sobre, accent ardoise, titres soulignés. Le plus standard et le plus sûr face à n'importe quel ATS.",
     accent: "#2b4b80",
     surface: "#e8edf5",
+    dark: false,
+  },
+  {
+    id: "sepia",
+    name: "Sépia",
+    tagline: "Chaleureux et éditorial",
+    description:
+      "Fond brun charbon, colonne centrale beige avec photo en arche, compétences en étoiles. Une élégance terreuse qui se remarque.",
+    accent: "#e3c396",
+    surface: "#4a4238",
+    dark: true,
+  },
+  {
+    id: "editorial",
+    name: "Éditorial",
+    tagline: "Épuré, serif, magazine",
+    description:
+      "Panneau crème arrondi, grand nom serif display, timeline à losanges et compétences en pilules. Minimal et raffiné.",
+    accent: "#c9b8a0",
+    surface: "#f2ece2",
+    dark: false,
+  },
+  {
+    id: "soda",
+    name: "Soda",
+    tagline: "Frais, coloré, joueur",
+    description:
+      "Blobs dégradés orange et bleu, titres en bandeaux orange, accents turquoise. De l'énergie pour les métiers du contact.",
+    accent: "#e8663c",
+    surface: "#fdf1ec",
     dark: false,
   },
 ];
